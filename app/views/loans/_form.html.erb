@@ -1,0 +1,41 @@
+<%= form_with(model: loan) do |form| %>
+  <% if loan.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(loan.errors.count, "erreur") %> :</h2>
+      <ul>
+        <% loan.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :member_id, "Adhérent" %>
+    <%= form.select :member_id, @members.map { |m| [m.full_name, m.id] }, { include_blank: "— Choisir un adhérent —" }, { selected: params[:member_id] } %>
+  </div>
+  <div class="form-group">
+    <%= form.label :book_id, "Livre" %>
+    <%= form.select :book_id, @books.map { |b| ["#{b.title} – #{b.author}", b.id] }, { include_blank: "— Choisir un livre disponible —" }, { selected: params[:book_id] } %>
+  </div>
+  <div class="form-group">
+    <%= form.label :borrowed_at, "Date d'emprunt" %>
+    <%= form.date_field :borrowed_at %>
+  </div>
+  <div class="form-group">
+    <%= form.label :due_date, "Date de retour prévue" %>
+    <%= form.date_field :due_date %>
+  </div>
+  <div class="form-group">
+    <%= form.label :returned_at, "Date de retour réelle (si rendu)" %>
+    <%= form.date_field :returned_at %>
+  </div>
+  <div class="form-group">
+    <%= form.label :notes, "Notes" %>
+    <%= form.text_area :notes %>
+  </div>
+  <div class="actions">
+    <%= form.submit "Enregistrer", class: "btn btn-primary" %>
+    <%= link_to "Annuler", loans_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,5 @@
+<% content_for :title, "Modifier #{@book.title}" %>
+<h1>Modifier : <%= @book.title %></h1>
+<div class="card">
+  <%= render "form", book: @book %>
+</div>

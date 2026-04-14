@@ -1,0 +1,5 @@
+<% content_for :title, "Modifier #{@member.full_name}" %>
+<h1>Modifier : <%= @member.full_name %></h1>
+<div class="card">
+  <%= render "form", member: @member %>
+</div>

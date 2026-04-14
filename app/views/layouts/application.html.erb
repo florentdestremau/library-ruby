@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Bibliothèque Associative" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav>
+      <div class="nav-brand">
+        <%= link_to "📚 Bibliothèque", root_path %>
+      </div>
+      <div class="nav-links">
+        <%= link_to "Livres", books_path %>
+        <%= link_to "Adhérents", members_path %>
+        <%= link_to "Emprunts", loans_path %>
+      </div>
+    </nav>
+
+    <main>
+      <% if notice %>
+        <div class="alert alert-success"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="alert alert-danger"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

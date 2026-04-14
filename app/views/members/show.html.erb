@@ -1,0 +1,93 @@
+<% content_for :title, @member.full_name %>
+
+<h1><%= @member.full_name %></h1>
+
+<div class="card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <div class="detail-label">N° Adhérent</div>
+      <div class="detail-value"><code><%= @member.membership_number %></code></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Statut</div>
+      <div class="detail-value">
+        <% if @member.active? %>
+          <span class="badge badge-success">Actif</span>
+        <% else %>
+          <span class="badge badge-secondary">Inactif</span>
+        <% end %>
+      </div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Email</div>
+      <div class="detail-value"><%= @member.email %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Téléphone</div>
+      <div class="detail-value"><%= @member.phone %></div>
+    </div>
+    <% if @member.address.present? %>
+      <div class="detail-item" style="grid-column: span 2;">
+        <div class="detail-label">Adresse</div>
+        <div class="detail-value"><%= @member.address %></div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<% if @current_loans.any? %>
+  <h2>Emprunts en cours (<%= @current_loans.count %>)</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Livre</th><th>Emprunté le</th><th>Retour prévu</th><th>Statut</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <% @current_loans.each do |loan| %>
+          <tr>
+            <td><%= link_to loan.book.title, loan.book %></td>
+            <td><%= loan.borrowed_at.strftime("%d/%m/%Y") %></td>
+            <td><%= loan.due_date.strftime("%d/%m/%Y") %></td>
+            <td>
+              <% if loan.overdue? %>
+                <span class="badge badge-danger">En retard (<%= loan.days_overdue %> j.)</span>
+              <% else %>
+                <span class="badge badge-success">En cours</span>
+              <% end %>
+            </td>
+            <td>
+              <%= button_to "Retour", return_loan_path(loan), method: :patch, class: "btn btn-success btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<% if @past_loans.any? %>
+  <h2>Historique des emprunts</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>Livre</th><th>Emprunté le</th><th>Rendu le</th></tr>
+      </thead>
+      <tbody>
+        <% @past_loans.each do |loan| %>
+          <tr>
+            <td><%= link_to loan.book.title, loan.book %></td>
+            <td><%= loan.borrowed_at.strftime("%d/%m/%Y") %></td>
+            <td><%= loan.returned_at.strftime("%d/%m/%Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<div class="actions">
+  <%= link_to "Nouvel emprunt", new_loan_path(member_id: @member.id), class: "btn btn-primary" %>
+  <%= link_to "Modifier", edit_member_path(@member), class: "btn btn-warning" %>
+  <%= button_to "Supprimer", @member, method: :delete, class: "btn btn-danger", data: { turbo_confirm: "Supprimer cet adhérent ?" } %>
+  <%= link_to "← Retour", members_path, class: "btn btn-secondary" %>
+</div>

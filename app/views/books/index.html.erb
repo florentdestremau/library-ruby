@@ -1,0 +1,53 @@
+<% content_for :title, "Livres" %>
+
+<div class="toolbar">
+  <h1>Catalogue (<%= @books.count %> livres)</h1>
+  <div class="toolbar-right">
+    <%= form_with url: books_path, method: :get, local: true, class: "search-box" do %>
+      <%= text_field_tag :search, params[:search], placeholder: "Titre, auteur…" %>
+      <%= hidden_field_tag :filter, params[:filter] %>
+      <%= submit_tag "Chercher", class: "btn btn-secondary btn-sm" %>
+    <% end %>
+    <%= link_to "Tous", books_path, class: "btn btn-secondary btn-sm" %>
+    <%= link_to "Disponibles", books_path(filter: :available), class: "btn btn-success btn-sm" %>
+    <%= link_to "Empruntés", books_path(filter: :borrowed), class: "btn btn-warning btn-sm" %>
+    <%= link_to "+ Ajouter", new_book_path, class: "btn btn-primary btn-sm" %>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Auteur</th>
+        <th>Genre</th>
+        <th>Année</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @books.each do |book| %>
+        <tr>
+          <td><%= link_to book.title, book %></td>
+          <td><%= book.author %></td>
+          <td><%= book.genre %></td>
+          <td><%= book.year %></td>
+          <td>
+            <% if book.available? %>
+              <span class="badge badge-success">Disponible</span>
+            <% else %>
+              <span class="badge badge-warning">Emprunté</span>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to "Voir", book, class: "btn btn-secondary btn-sm" %>
+            <%= link_to "Modifier", edit_book_path(book), class: "btn btn-warning btn-sm" %>
+            <%= button_to "Suppr.", book, method: :delete, class: "btn btn-danger btn-sm", data: { turbo_confirm: "Supprimer ce livre ?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

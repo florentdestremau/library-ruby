@@ -1,0 +1,45 @@
+<%= form_with(model: member) do |form| %>
+  <% if member.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(member.errors.count, "erreur") %> :</h2>
+      <ul>
+        <% member.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :first_name, "Prénom" %>
+    <%= form.text_field :first_name %>
+  </div>
+  <div class="form-group">
+    <%= form.label :last_name, "Nom" %>
+    <%= form.text_field :last_name %>
+  </div>
+  <div class="form-group">
+    <%= form.label :email, "Email" %>
+    <%= form.email_field :email %>
+  </div>
+  <div class="form-group">
+    <%= form.label :phone, "Téléphone" %>
+    <%= form.text_field :phone %>
+  </div>
+  <div class="form-group">
+    <%= form.label :address, "Adresse" %>
+    <%= form.text_area :address %>
+  </div>
+  <div class="form-group">
+    <%= form.label :membership_number, "N° Adhérent" %>
+    <%= form.text_field :membership_number, placeholder: "Laissez vide pour générer automatiquement" %>
+  </div>
+  <div class="form-group form-check">
+    <%= form.check_box :active %>
+    <%= form.label :active, "Adhérent actif" %>
+  </div>
+  <div class="actions">
+    <%= form.submit "Enregistrer", class: "btn btn-primary" %>
+    <%= link_to "Annuler", members_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

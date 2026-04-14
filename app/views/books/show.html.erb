@@ -1,0 +1,68 @@
+<% content_for :title, @book.title %>
+
+<h1><%= @book.title %></h1>
+
+<div class="card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <div class="detail-label">Auteur</div>
+      <div class="detail-value"><%= @book.author %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">ISBN</div>
+      <div class="detail-value"><%= @book.isbn %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Genre</div>
+      <div class="detail-value"><%= @book.genre %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Éditeur</div>
+      <div class="detail-value"><%= @book.publisher %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Année</div>
+      <div class="detail-value"><%= @book.year %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Statut</div>
+      <div class="detail-value">
+        <% if @book.available? %>
+          <span class="badge badge-success">Disponible</span>
+        <% else %>
+          <span class="badge badge-warning">Emprunté</span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <% if @book.description.present? %>
+    <div style="margin-top:1rem;">
+      <div class="detail-label">Description</div>
+      <div class="detail-value"><%= @book.description %></div>
+    </div>
+  <% end %>
+</div>
+
+<% if @current_loan %>
+  <div class="card">
+    <h2>Emprunt en cours</h2>
+    <p style="margin-bottom:.75rem;">
+      Emprunté par <%= link_to @current_loan.member.full_name, @current_loan.member %>
+      le <%= @current_loan.borrowed_at.strftime("%d/%m/%Y") %>,
+      retour prévu le <%= @current_loan.due_date.strftime("%d/%m/%Y") %>.
+      <% if @current_loan.overdue? %>
+        <span class="badge badge-danger">En retard (<%= @current_loan.days_overdue %> j.)</span>
+      <% end %>
+    </p>
+    <%= button_to "Enregistrer le retour", return_loan_path(@current_loan), method: :patch, class: "btn btn-success" %>
+  </div>
+<% end %>
+
+<div class="actions">
+  <% if @book.available? %>
+    <%= link_to "Créer un emprunt", new_loan_path(book_id: @book.id), class: "btn btn-primary" %>
+  <% end %>
+  <%= link_to "Modifier", edit_book_path(@book), class: "btn btn-warning" %>
+  <%= button_to "Supprimer", @book, method: :delete, class: "btn btn-danger", data: { turbo_confirm: "Supprimer ce livre ?" } %>
+  <%= link_to "← Retour", books_path, class: "btn btn-secondary" %>
+</div>

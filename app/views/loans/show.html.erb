@@ -1,0 +1,55 @@
+<% content_for :title, "Emprunt ##{@loan.id}" %>
+
+<h1>Emprunt #<%= @loan.id %></h1>
+
+<div class="card">
+  <div class="detail-grid">
+    <div class="detail-item">
+      <div class="detail-label">Livre</div>
+      <div class="detail-value"><%= link_to @loan.book.title, @loan.book %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Adhérent</div>
+      <div class="detail-value"><%= link_to @loan.member.full_name, @loan.member %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Emprunté le</div>
+      <div class="detail-value"><%= @loan.borrowed_at.strftime("%d/%m/%Y") %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Retour prévu</div>
+      <div class="detail-value"><%= @loan.due_date.strftime("%d/%m/%Y") %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Rendu le</div>
+      <div class="detail-value"><%= @loan.returned_at&.strftime("%d/%m/%Y") || "Non rendu" %></div>
+    </div>
+    <div class="detail-item">
+      <div class="detail-label">Statut</div>
+      <div class="detail-value">
+        <% if @loan.returned? %>
+          <span class="badge badge-success">Rendu</span>
+        <% elsif @loan.overdue? %>
+          <span class="badge badge-danger">En retard (<%= @loan.days_overdue %> j.)</span>
+        <% else %>
+          <span class="badge badge-secondary">En cours</span>
+        <% end %>
+      </div>
+    </div>
+    <% if @loan.notes.present? %>
+      <div class="detail-item" style="grid-column: span 2;">
+        <div class="detail-label">Notes</div>
+        <div class="detail-value"><%= @loan.notes %></div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="actions">
+  <% unless @loan.returned? %>
+    <%= button_to "Enregistrer le retour", return_loan_path(@loan), method: :patch, class: "btn btn-success" %>
+  <% end %>
+  <%= link_to "Modifier", edit_loan_path(@loan), class: "btn btn-warning" %>
+  <%= button_to "Supprimer", @loan, method: :delete, class: "btn btn-danger", data: { turbo_confirm: "Supprimer cet emprunt ?" } %>
+  <%= link_to "← Retour", loans_path, class: "btn btn-secondary" %>
+</div>

@@ -1,0 +1,5 @@
+<% content_for :title, "Modifier emprunt ##{@loan.id}" %>
+<h1>Modifier l'emprunt #<%= @loan.id %></h1>
+<div class="card">
+  <%= render "form", loan: @loan %>
+</div>

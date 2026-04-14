@@ -1,0 +1,55 @@
+<% content_for :title, "Adhérents" %>
+
+<div class="toolbar">
+  <h1>Adhérents (<%= @members.count %>)</h1>
+  <div class="toolbar-right">
+    <%= form_with url: members_path, method: :get, local: true, class: "search-box" do %>
+      <%= text_field_tag :search, params[:search], placeholder: "Nom, email, n° adhérent…" %>
+      <%= hidden_field_tag :filter, params[:filter] %>
+      <%= submit_tag "Chercher", class: "btn btn-secondary btn-sm" %>
+    <% end %>
+    <%= link_to "Tous", members_path, class: "btn btn-secondary btn-sm" %>
+    <%= link_to "Actifs", members_path(filter: :active), class: "btn btn-success btn-sm" %>
+    <%= link_to "Inactifs", members_path(filter: :inactive), class: "btn btn-warning btn-sm" %>
+    <%= link_to "+ Ajouter", new_member_path, class: "btn btn-primary btn-sm" %>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>N° Adhérent</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Statut</th>
+        <th>Emprunts</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @members.each do |member| %>
+        <tr>
+          <td><code><%= member.membership_number %></code></td>
+          <td><%= link_to member.full_name, member %></td>
+          <td><%= member.email %></td>
+          <td><%= member.phone %></td>
+          <td>
+            <% if member.active? %>
+              <span class="badge badge-success">Actif</span>
+            <% else %>
+              <span class="badge badge-secondary">Inactif</span>
+            <% end %>
+          </td>
+          <td><%= member.loans.active.count %> en cours</td>
+          <td>
+            <%= link_to "Voir", member, class: "btn btn-secondary btn-sm" %>
+            <%= link_to "Modifier", edit_member_path(member), class: "btn btn-warning btn-sm" %>
+            <%= button_to "Suppr.", member, method: :delete, class: "btn btn-danger btn-sm", data: { turbo_confirm: "Supprimer cet adhérent ?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

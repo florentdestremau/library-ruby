@@ -1,0 +1,55 @@
+<% content_for :title, "Emprunts" %>
+
+<div class="toolbar">
+  <h1>Emprunts (<%= @loans.count %>)</h1>
+  <div class="toolbar-right">
+    <%= link_to "Tous", loans_path, class: "btn btn-secondary btn-sm" %>
+    <%= link_to "En cours", loans_path(filter: :active), class: "btn btn-primary btn-sm" %>
+    <%= link_to "En retard", loans_path(filter: :overdue), class: "btn btn-danger btn-sm" %>
+    <%= link_to "Rendus", loans_path(filter: :returned), class: "btn btn-success btn-sm" %>
+    <%= link_to "+ Nouvel emprunt", new_loan_path, class: "btn btn-primary btn-sm" %>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Livre</th>
+        <th>Adhérent</th>
+        <th>Emprunté le</th>
+        <th>Retour prévu</th>
+        <th>Rendu le</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @loans.each do |loan| %>
+        <tr>
+          <td><%= link_to loan.book.title, loan.book %></td>
+          <td><%= link_to loan.member.full_name, loan.member %></td>
+          <td><%= loan.borrowed_at.strftime("%d/%m/%Y") %></td>
+          <td><%= loan.due_date.strftime("%d/%m/%Y") %></td>
+          <td><%= loan.returned_at&.strftime("%d/%m/%Y") || "—" %></td>
+          <td>
+            <% if loan.returned? %>
+              <span class="badge badge-success">Rendu</span>
+            <% elsif loan.overdue? %>
+              <span class="badge badge-danger">Retard</span>
+            <% else %>
+              <span class="badge badge-secondary">En cours</span>
+            <% end %>
+          </td>
+          <td>
+            <% unless loan.returned? %>
+              <%= button_to "Retour", return_loan_path(loan), method: :patch, class: "btn btn-success btn-sm" %>
+            <% end %>
+            <%= link_to "Voir", loan, class: "btn btn-secondary btn-sm" %>
+            <%= button_to "Suppr.", loan, method: :delete, class: "btn btn-danger btn-sm", data: { turbo_confirm: "Supprimer cet emprunt ?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
