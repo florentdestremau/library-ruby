@@ -91,7 +91,7 @@ jobs:
       - name: Build and push Docker image
         # RAILS_MASTER_KEY n'est pas nécessaire au build (assets utilisent SECRET_KEY_BASE_DUMMY=1)
         # Il sera fourni au runtime via -e RAILS_MASTER_KEY
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
